@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c2fc6f712fd0059429db6b7e5902b2a7
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 277873
+  packageName: Simple Embedded Script Editor
+  packageVersion: 1.1
+  assetPath: Packages/com.lamou.simpleembeddedscripteditor/Editor/SimpleEmbeddedScriptEditor.Editor.asmdef
+  uploadId: 670312

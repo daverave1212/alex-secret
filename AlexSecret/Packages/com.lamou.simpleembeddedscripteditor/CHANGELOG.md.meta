@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c4dcd92bd0fc2c347bf59e4bc175386e
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 277873
+  packageName: Simple Embedded Script Editor
+  packageVersion: 1.1
+  assetPath: Packages/com.lamou.simpleembeddedscripteditor/CHANGELOG.md
+  uploadId: 670312
