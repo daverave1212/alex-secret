@@ -18,12 +18,19 @@ public class HitBoardHandler : MonoBehaviour
             gameObject.GetComponent<ParticleSpawner>().SpawnHitParticle();
         }
 
-        Debug.Log($"Dart Hit Info:\n" +
-                $"- Distance: {distance:F3}\n" +
-                $"- Angle: {angle:F1}\n" +
-                $"- Sector Index: {sectorIndex}\n" +
-                $"- Hit Type: {hitType}");
+        string hitSectorText = "";
+        if (hitType != HitTypes.Out) {
+            var dartsBoardMaybe = boxColliderGameObject?.transform?.parent?.gameObject;
+            var settings = dartsBoardMaybe.transform.Find("Settings")?.GetComponent<DartsBoardSettings>();
+            hitSectorText = settings?.SectorLabels[sectorIndex] ?? "";
+        }
+        
+        
+
+        Debug.Log($"Distance: {distance}, Angle: {angle}, Sector Index: {sectorIndex}, Sector Text: {hitSectorText}, Hit Type: {hitType}");
     }
+
+
 
 
     // Lifecycle Methods
@@ -33,10 +40,10 @@ public class HitBoardHandler : MonoBehaviour
         var didHitTheBoard = boxColliderGameObject.CompareTag("dart-board");
         if (didHitTheBoard)
         {
-            var Settings = boxColliderGameObject.GetComponent<DartsBoardCollisionComponent>().Settings;
+            var Settings = boxColliderGameObject.GetComponent<DartBoardCollider>().Settings;
             float distance = Utils.GetCollisionDistanceFromCenter(boxColliderGameObject, collision);
             float angle = Utils.GetCollisionAngleFromCenter(boxColliderGameObject, collision);
-            int sectorIndex = Utils.GetSectorIndex(angle, Settings.SectorScores.Length);
+            int sectorIndex = Utils.GetSectorIndex(angle, Settings.SectorLabels.Length);
             HitTypes hitType = Utils.GetHitTypeByDistance(Settings, distance);
             OnDartHitSomething(boxColliderGameObject, distance, angle, sectorIndex, hitType);
         }

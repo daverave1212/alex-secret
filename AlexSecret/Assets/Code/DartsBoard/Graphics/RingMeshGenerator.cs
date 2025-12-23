@@ -42,7 +42,7 @@ public class RingMeshGenerator : MonoBehaviour
         ringParent.transform.SetParent(transform, false);
         ringParent.transform.localPosition = new Vector3(0, 0, 0);
 
-        int sectorCount = Settings.SectorScores.Length;
+        int sectorCount = Settings.SectorLabels.Length;
         float angleStep = 360f / sectorCount;
 
         float innerRadius = Settings.Radius * minRadiusPercent;

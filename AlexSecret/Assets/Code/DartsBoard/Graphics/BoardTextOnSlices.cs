@@ -17,7 +17,7 @@ public class BoardTextOnSlices : MonoBehaviour
 
         Settings = DartsBoardSettingsGameObject.GetComponent<DartsBoardSettings>();
 
-        int sectorCount = Settings.SectorScores.Length;
+        int sectorCount = Settings.SectorLabels.Length;
         float sectorAngle = 360f / sectorCount;
         float radius = Settings.Radius * Settings.NumberRadiusPercent;
 
@@ -26,7 +26,7 @@ public class BoardTextOnSlices : MonoBehaviour
 
         for (int i = 0; i < sectorCount; i++)
         {
-            int score = Settings.SectorScores[i];
+            var textHere = Settings.SectorLabels[i];
 
             float angleDeg = -((i * sectorAngle) + (sectorAngle * 0.5f));   // Math magic
             float angleRad = angleDeg * Mathf.Deg2Rad;
@@ -37,17 +37,23 @@ public class BoardTextOnSlices : MonoBehaviour
                 0
             );
 
-            GameObject textGO = new GameObject($"Sector_{i}_{score}");
+            GameObject textGO = new GameObject($"Sector_{i}_{textHere}");
             textGO.transform.SetParent(root.transform, false);
             textGO.transform.localPosition = localPos;
 
-            if (Settings.ShouldRotateNumbers) {
-                textGO.transform.localRotation = Quaternion.Euler(0f, 180f, angleDeg);
-            }
+            var textRotationAngle =
+                Settings.TextRotationType == TextRotationType.OnWidth?
+                    angleDeg
+                :Settings.TextRotationType == TextRotationType.OnLength?
+                    Settings.ShouldFixRotationToBeReadable?
+                        (angleDeg > -180? angleDeg + 90: (angleDeg - 90))       // After the first half, flip the number so it is more readable
+                    :(angleDeg + 90)
+                :0;
+            textGO.transform.localRotation = Quaternion.Euler(0f, 180f, textRotationAngle);
 
             TextMeshPro tmp = textGO.AddComponent<TextMeshPro>();
             tmp.fontSharedMaterial = Settings.FontMaterial;
-            tmp.text = score.ToString();
+            tmp.text = textHere;
             tmp.fontSize = Settings.FontSizePercentOfRadius * Settings.Radius;
             tmp.color = Settings.TextColor;
             tmp.alignment = TextAlignmentOptions.Center;

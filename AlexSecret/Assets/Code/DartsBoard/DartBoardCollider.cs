@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class DartsBoardCollisionComponent : MonoBehaviour
+public class DartBoardCollider : MonoBehaviour
 {
     public GameObject DartsBoardSettingsGameObject;
     
-    public DartsBoardSettings Settings;
+    [HideInInspector] public DartsBoardSettings Settings;
 
     void Start() {
         Settings = DartsBoardSettingsGameObject.GetComponent<DartsBoardSettings>();

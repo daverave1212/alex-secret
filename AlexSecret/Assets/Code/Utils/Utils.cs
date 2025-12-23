@@ -12,11 +12,6 @@ public static class Utils
     {
         if (parent == null) return;
 
-        // Ensure it's a scene object
-#if UNITY_EDITOR
-        if (!parent.scene.IsValid()) return;
-#endif
-
         for (int i = parent.transform.childCount - 1; i >= 0; i--)
         {
             Transform child = parent.transform.GetChild(i);
@@ -25,25 +20,16 @@ public static class Utils
             {
                 Object.Destroy(child.gameObject);
             }
-            else
-            {
-#if UNITY_EDITOR
-                UnityEditor.EditorApplication.delayCall+=()=>
-                {
-                    Object.DestroyImmediate(child.gameObject);
-                };
-#endif
-            }
         }
-
-#if UNITY_EDITOR
-        EditorUtility.SetDirty(parent); // mark parent dirty
-        SceneView.RepaintAll();          // refresh scene
-#endif
     }
 
     public static GameObject FindChildStartingWith(GameObject parent, string prefix)
     {
+        if (parent == null)
+        {
+            return null;
+        }
+        
         foreach (Transform child in parent.transform)
         {
             Debug.Log(child.name);
@@ -54,6 +40,44 @@ public static class Utils
     }
 
 
+    
+    // Mesh Generation
+    public static Mesh CreatePieSliceMesh(float startAngle, float endAngle, float radius)
+    {
+        Mesh mesh = new Mesh();
+
+        int triangleCount = 4;  // How round the edge should be. Higher = more round
+        int vertexCount = triangleCount * 3;
+
+        Vector3[] vertices = new Vector3[vertexCount];
+        int[] triangles = new int[vertexCount];
+
+        float angleStep = (endAngle - startAngle) / triangleCount;
+        int v = 0;
+
+        for (int i = 0; i < triangleCount; i++)
+        {
+            float a0 = Mathf.Deg2Rad * (startAngle + i * angleStep);
+            float a1 = Mathf.Deg2Rad * (startAngle + (i + 1) * angleStep);
+
+            vertices[v + 0] = Vector3.zero;
+            vertices[v + 1] = new Vector3(Mathf.Cos(a0), Mathf.Sin(a0), 0) * radius;
+            vertices[v + 2] = new Vector3(Mathf.Cos(a1), Mathf.Sin(a1), 0) * radius;
+
+            triangles[v + 0] = v + 0;
+            triangles[v + 1] = v + 1;
+            triangles[v + 2] = v + 2;
+
+            v += 3;
+        }
+
+        mesh.vertices = vertices;
+        mesh.triangles = triangles;
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+
+        return mesh;
+    }
 
     
     // Geometry / Math Utils

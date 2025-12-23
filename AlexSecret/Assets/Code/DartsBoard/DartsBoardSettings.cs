@@ -1,11 +1,8 @@
 using UnityEngine;
 
-[ExecuteAlways]
 public class DartsBoardSettings : MonoBehaviour
 {
-    public bool ShouldUpdateInEditor = true;
-
-    // Materials Materials
+    // Materials
     public Material SliceMaterialA;
     public Material SliceMaterialB;
     public Material BullsEyeMaterial;
@@ -15,13 +12,14 @@ public class DartsBoardSettings : MonoBehaviour
     public Material FontMaterial;
 
     public float Radius = 1.5f;
+
     // Dartboard sector scores, starting from top (12 o'clock) and going clockwise
-    public int[] SectorScores =
+    public string[] SectorLabels =
     {
-        20, 1, 18, 4, 13,
-        6, 10, 15, 2, 17,
-        3, 19, 7, 16, 8,
-        11, 14, 9, 12, 5
+        "20", "1", "18", "4", "13",
+        "6", "10", "15", "2", "17",
+        "3", "19", "7", "16", "8",
+        "11", "14", "9", "12", "5"
     };
 
     // Inner bull (50)
@@ -39,27 +37,17 @@ public class DartsBoardSettings : MonoBehaviour
     public float DoubleRingMaxRadiusPercent = 1.00f;
 
     // Text
+    public TextRotationType TextRotationType = TextRotationType.OnWidth;
+    public bool ShouldFixRotationToBeReadable = true;
     public float NumberRadiusPercent = 0.75f;
     public float FontSizePercentOfRadius = 1.5f;
     public Color TextColor = Color.white;
-    public bool ShouldRotateNumbers = true;
+}
 
-    void OnValidate() {
-        // if (!ShouldUpdateInEditor)
-        // {
-        //     return;
-        // }
 
-        // GameObject dartBoardParent = transform.parent.gameObject;
-        
-        // var graphicsParent = Utils.FindChildStartingWith(dartBoardParent, "Graphics");
-
-        // var backSideObj = Utils.FindChildStartingWith(graphicsParent, "Back Side");
-        // var boardBack = backSideObj.GetComponent<BoardBack>();
-        // boardBack.Setup();
-        // Utils.FindChildStartingWith(graphicsParent, "Slices").GetComponent<BoardSlicesGenerator>().Setup();
-        // Utils.FindChildStartingWith(graphicsParent, "BullsEyes").GetComponent<BullsEyesMeshesGenerator>().Setup();
-        // Utils.FindChildStartingWith(graphicsParent, "Rings").GetComponent<RingMeshGenerator>().Setup();
-        // Utils.FindChildStartingWith(graphicsParent, "Text").GetComponent<BoardTextOnSlices>().Setup();
-    }
+public enum TextRotationType
+{
+    None,
+    OnWidth,
+    OnLength
 }
